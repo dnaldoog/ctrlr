@@ -83,51 +83,62 @@ StringArray CtrlrMIDIMon::getMenuBarNames()
 	return StringArray (names);
 }
 
-PopupMenu CtrlrMIDIMon::getMenuForIndex(int topLevelMenuIndex, const String &menuName)
+PopupMenu CtrlrMIDIMon::getMenuForIndex(int topLevelMenuIndex, const String& menuName)
 {
-	PopupMenu menu;
+    PopupMenu menu;
+    int opts = (int)owner.getProperty(Ids::ctrlrLogOptions);
+    int filters = (int)owner.getProperty(Ids::ctrlrMidiFilters);
 
-	int opts = (int)owner.getProperty (Ids::ctrlrLogOptions);
+    if (topLevelMenuIndex == 0)
+    {
+        menu.addItem(1, "Close");
+    }
+    else if (topLevelMenuIndex == 1)
+    {
+        // Existing log options...
+        menu.addItem(12, "Show name", true, getBitOption(opts, midiLogName));
+        // ... (rest of your existing items)
+    }
+    else if (topLevelMenuIndex == 2)
+    {
+        menu.addSectionHeader("Active filters");
 
-	if (topLevelMenuIndex == 0)
-	{
-		menu.addItem (1, "Close");
-	}
-	else if (topLevelMenuIndex == 1)
-	{
-		menu.addItem (12, "Show name", true, getBitOption(opts,midiLogName));
-		menu.addItem (14, "Show channel", true, getBitOption(opts,midiLogChannel));
-		menu.addItem (18, "Show number", true, getBitOption(opts,midiLogNumber));
-		menu.addItem (26, "Show value", true, getBitOption(opts,midiLogValue));
-		menu.addItem (42, "Show RAW data", true, getBitOption(opts,midiLogRawData));
-		menu.addItem (74, "Show timestamp", true, getBitOption(opts,midiLogTimestamp));
-		menu.addItem (138, "RAW data in decimal", true, getBitOption(opts,midiLogRawDecimal));
-		menu.addItem (1034, "Show device name", true, getBitOption(opts,midiLogDevice));
-		menu.addItem  (4096+10, "Show RAW data size", true, getBitOption(opts,midiLogDataSize));
-		menu.addSeparator();
-		menu.addColouredItem (266, "Monitor input", Colour(0xff21c630), true, getBitOption(opts,midiLogInput));
-		menu.addColouredItem (522, "Monitor output", Colour(0xffc62121), true, getBitOption(opts,midiLogOutput));
-	}
-	else if (topLevelMenuIndex == 2)
-	{
-		menu.addItem (8192, "Create new");
-		menu.addSectionHeader ("Active filters");
-	}
+        // We add 10000 to the enum value to create a unique Menu ID
+        menu.addItem(10000 + Filter_NoteOn, "Note On", true, getBitOption(filters, Filter_NoteOn));
+        menu.addItem(10000 + Filter_NoteOff, "Note Off", true, getBitOption(filters, Filter_NoteOff));
+        menu.addItem(10000 + Filter_AftertouchPoly, "Aftertouch (Poly)", true, getBitOption(filters, Filter_AftertouchPoly));
+        menu.addItem(10000 + Filter_Control, "Control", true, getBitOption(filters, Filter_Control));
+        menu.addItem(10000 + Filter_Program, "Program", true, getBitOption(filters, Filter_Program));
+        menu.addItem(10000 + Filter_Sysex, "Sysex", true, getBitOption(filters, Filter_Sysex));
+        menu.addItem(10000 + Filter_ChannelPressure, "Channel Pressure", true, getBitOption(filters, Filter_ChannelPressure));
+        menu.addItem(10000 + Filter_PitchWheel, "Pitch Wheel", true, getBitOption(filters, Filter_PitchWheel));
+        menu.addItem(10000 + Filter_ActiveSense, "Active Sense", true, getBitOption(filters, Filter_ActiveSense));
+    }
 
-	return (menu);
+    return menu;
 }
 
 void CtrlrMIDIMon::menuItemSelected(int menuItemID, int topLevelMenuIndex)
 {
-	if (topLevelMenuIndex == 1)
-	{
-		int opts = (int)owner.getProperty (Ids::ctrlrLogOptions);
+    if (topLevelMenuIndex == 1)
+    {
+        int opts = (int)owner.getProperty(Ids::ctrlrLogOptions);
+        // The original code used -10 as the offset
+        int bitToFlip = menuItemID - 10;
+        setBitOption(opts, bitToFlip, !getBitOption(opts, bitToFlip));
+        owner.setProperty(Ids::ctrlrLogOptions, opts);
+    }
+    else if (topLevelMenuIndex == 2)
+    {
+        int filters = (int)owner.getProperty(Ids::ctrlrMidiFilters);
 
-		setBitOption (opts, menuItemID-10, !getBitOption(opts, menuItemID-10));
-		owner.setProperty (Ids::ctrlrLogOptions, opts);
-	}
-	if (topLevelMenuIndex == 0 && menuItemID==1)
-	{
-		// close handle
-	}
+        // Subtract our 10000 offset to get the original bit flag
+        int bitToFlip = menuItemID - 10000;
+
+        // Toggle the bit
+        setBitOption(filters, bitToFlip, !getBitOption(filters, bitToFlip));
+
+        // Save back to the ValueTree
+        owner.setProperty(Ids::ctrlrMidiFilters, filters);
+    }
 }

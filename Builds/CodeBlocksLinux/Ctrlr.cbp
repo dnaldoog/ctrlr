@@ -4019,7 +4019,7 @@
       <Option compile="0"/>
       <Option link="0"/>
     </Unit>
-    <Unit filename="../../JUCE/modules/juce_audio_basics/juce_audio_basics.h">
+    <Unit filename="../../../CtrlrX/JUCE/modules/juce_audio_basics/juce_audio_basics.h">
       <Option target="Shared Code | Debug"/>
       <Option target="Shared Code | Release"/>
       <Option compile="0"/>
@@ -5045,7 +5045,7 @@
       <Option compile="0"/>
       <Option link="0"/>
     </Unit>
-    <Unit filename="../../JUCE/modules/juce_audio_devices/juce_audio_devices.h">
+    <Unit filename="../../../CtrlrX/JUCE/modules/juce_audio_devices/juce_audio_devices.h">
       <Option target="Shared Code | Debug"/>
       <Option target="Shared Code | Release"/>
       <Option compile="0"/>
@@ -6005,7 +6005,7 @@
       <Option compile="0"/>
       <Option link="0"/>
     </Unit>
-    <Unit filename="../../JUCE/modules/juce_audio_formats/juce_audio_formats.h">
+    <Unit filename="../../../CtrlrX/JUCE/modules/juce_audio_formats/juce_audio_formats.h">
       <Option target="Shared Code | Debug"/>
       <Option target="Shared Code | Release"/>
       <Option compile="0"/>
@@ -6617,7 +6617,7 @@
       <Option compile="0"/>
       <Option link="0"/>
     </Unit>
-    <Unit filename="../../JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client.h">
+    <Unit filename="../../../CtrlrX/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client.h">
       <Option target="Shared Code | Debug"/>
       <Option target="Shared Code | Release"/>
       <Option compile="0"/>
@@ -7517,6 +7517,18 @@
       <Option compile="0"/>
       <Option link="0"/>
     </Unit>
+    <Unit filename="../../../../juce/juce_audio_processors/utilities/juce_PluginHostType.cpp">
+      <Option target="Shared Code | Debug"/>
+      <Option target="Shared Code | Release"/>
+      <Option compile="0"/>
+      <Option link="0"/>
+    </Unit>
+    <Unit filename="../../../../juce/juce_audio_processors/utilities/juce_PluginHostType.h">
+      <Option target="Shared Code | Debug"/>
+      <Option target="Shared Code | Release"/>
+      <Option compile="0"/>
+      <Option link="0"/>
+    </Unit>
     <Unit filename="../../../../juce/juce_audio_processors/utilities/juce_RangedAudioParameter.cpp">
       <Option target="Shared Code | Debug"/>
       <Option target="Shared Code | Release"/>
@@ -7541,7 +7553,7 @@
       <Option compile="0"/>
       <Option link="0"/>
     </Unit>
-    <Unit filename="../../JUCE/modules/juce_audio_processors/juce_audio_processors.h">
+    <Unit filename="../../../CtrlrX/JUCE/modules/juce_audio_processors/juce_audio_processors.h">
       <Option target="Shared Code | Debug"/>
       <Option target="Shared Code | Release"/>
       <Option compile="0"/>
@@ -7745,7 +7757,7 @@
       <Option compile="0"/>
       <Option link="0"/>
     </Unit>
-    <Unit filename="../../JUCE/modules/juce_audio_utils/juce_audio_utils.h">
+    <Unit filename="../../../CtrlrX/JUCE/modules/juce_audio_utils/juce_audio_utils.h">
       <Option target="Shared Code | Debug"/>
       <Option target="Shared Code | Release"/>
       <Option compile="0"/>
@@ -8442,6 +8454,12 @@
       <Option link="0"/>
     </Unit>
     <Unit filename="../../../../juce/juce_core/native/juce_posix_SharedCode.h">
+      <Option target="Shared Code | Debug"/>
+      <Option target="Shared Code | Release"/>
+      <Option compile="0"/>
+      <Option link="0"/>
+    </Unit>
+    <Unit filename="../../../../juce/juce_core/native/juce_wasm_SystemStats.cpp">
       <Option target="Shared Code | Debug"/>
       <Option target="Shared Code | Release"/>
       <Option compile="0"/>
@@ -9239,7 +9257,7 @@
       <Option compile="0"/>
       <Option link="0"/>
     </Unit>
-    <Unit filename="../../JUCE/modules/juce_core/juce_core.h">
+    <Unit filename="../../../CtrlrX/JUCE/modules/juce_core/juce_core.h">
       <Option target="Shared Code | Debug"/>
       <Option target="Shared Code | Release"/>
       <Option compile="0"/>
@@ -9359,7 +9377,7 @@
       <Option compile="0"/>
       <Option link="0"/>
     </Unit>
-    <Unit filename="../../JUCE/modules/juce_data_structures/juce_data_structures.h">
+    <Unit filename="../../../CtrlrX/JUCE/modules/juce_data_structures/juce_data_structures.h">
       <Option target="Shared Code | Debug"/>
       <Option target="Shared Code | Release"/>
       <Option compile="0"/>
@@ -9635,7 +9653,7 @@
       <Option compile="0"/>
       <Option link="0"/>
     </Unit>
-    <Unit filename="../../JUCE/modules/juce_events/juce_events.h">
+    <Unit filename="../../../CtrlrX/JUCE/modules/juce_events/juce_events.h">
       <Option target="Shared Code | Debug"/>
       <Option target="Shared Code | Release"/>
       <Option compile="0"/>
@@ -10631,7 +10649,7 @@
       <Option compile="0"/>
       <Option link="0"/>
     </Unit>
-    <Unit filename="../../JUCE/modules/juce_graphics/juce_graphics.h">
+    <Unit filename="../../../CtrlrX/JUCE/modules/juce_graphics/juce_graphics.h">
       <Option target="Shared Code | Debug"/>
       <Option target="Shared Code | Release"/>
       <Option compile="0"/>
@@ -11861,6 +11879,12 @@
       <Option compile="0"/>
       <Option link="0"/>
     </Unit>
+    <Unit filename="../../../../juce/juce_gui_basics/native/juce_win32_ScopedThreadDPIAwarenessSetter.h">
+      <Option target="Shared Code | Debug"/>
+      <Option target="Shared Code | Release"/>
+      <Option compile="0"/>
+      <Option link="0"/>
+    </Unit>
     <Unit filename="../../../../juce/juce_gui_basics/native/juce_win32_Windowing.cpp">
       <Option target="Shared Code | Debug"/>
       <Option target="Shared Code | Release"/>
@@ -12335,7 +12359,7 @@
       <Option compile="0"/>
       <Option link="0"/>
     </Unit>
-    <Unit filename="../../JUCE/modules/juce_gui_basics/juce_gui_basics.h">
+    <Unit filename="../../../CtrlrX/JUCE/modules/juce_gui_basics/juce_gui_basics.h">
       <Option target="Shared Code | Debug"/>
       <Option target="Shared Code | Release"/>
       <Option compile="0"/>
@@ -12719,7 +12743,7 @@
       <Option compile="0"/>
       <Option link="0"/>
     </Unit>
-    <Unit filename="../../JUCE/modules/juce_gui_extra/juce_gui_extra.h">
+    <Unit filename="../../../CtrlrX/JUCE/modules/juce_gui_extra/juce_gui_extra.h">
       <Option target="Shared Code | Debug"/>
       <Option target="Shared Code | Release"/>
       <Option compile="0"/>

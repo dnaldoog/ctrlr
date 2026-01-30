@@ -55,6 +55,7 @@
             <key>tags</key>
             <array>
               <string>Synth</string>
+              <string>MIDI</string>
             </array>
           </dict>
         </array>
