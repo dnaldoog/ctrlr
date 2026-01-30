@@ -53,28 +53,52 @@ void CtrlrMIDIMon::resized()
  	layoutManager.layOutComponents (comps, 3, 0, 0, getWidth(), getHeight(), true, true);
 }
 
-void CtrlrMIDIMon::messageLogged (CtrlrLog::CtrlrLogMessage _message)
+void CtrlrMIDIMon::messageLogged(CtrlrLog::CtrlrLogMessage _message)
 {
-	if (!isVisible())
-		return;
+    if (!isVisible())
+        return;
 
-	CtrlrLog::CtrlrLogMessage message = _message;
+    // 1. Get the current filter bitmask
+    int filters = (int)owner.getProperty(Ids::ctrlrMidiFilters);
 
-	if (message.level == CtrlrLog::MidiIn)
-	{
-		if (inputDocument.getAllContent().length() > (int)owner.getProperty(Ids::ctrlrMidiMonInputBufferSize))
-			inputDocument.replaceAllContent("");
+    // 2. Check if the message is a MIDI type (MidiIn or MidiOut)
+    // If the struct now contains midiData, we can check it directly
+    if (_message.level == CtrlrLog::MidiIn || _message.level == CtrlrLog::MidiOut)
+    {
+        if (shouldFilterMessage(_message.midiData, filters))
+        {
+            return; // Skip this message
+        }
+    }
 
-		inMon->insertTextAtCaret (CtrlrLog::formatMessage(message, false, true) + "\n");
-	}
+    // 3. Display the message if it passed the filter
+    if (_message.level == CtrlrLog::MidiIn)
+    {
+        // Handle input monitor buffer and insertion
+        inMon->insertTextAtCaret(_message.message + "\n");
+    }
+    else if (_message.level == CtrlrLog::MidiOut)
+    {
+        // Handle output monitor buffer and insertion
+        outMon->insertTextAtCaret(_message.message + "\n");
+    }
+}
+bool CtrlrMIDIMon::shouldFilterMessage(const MidiMessage& m, int filterMask)
+{
+	DBG("Checking message against filter mask: " + String(filterMask));
+    if (filterMask == 0) return false;
 
-	if (message.level == CtrlrLog::MidiOut)
-	{
-		if (outputDocument.getAllContent().length() > (int)owner.getProperty(Ids::ctrlrMidiMonOutputBufferSize))
-			outputDocument.replaceAllContent("");
+    if ((filterMask & Filter_NoteOn) && m.isNoteOn())           return true;
+    if ((filterMask & Filter_NoteOff) && m.isNoteOff())         return true;
+    if ((filterMask & Filter_AftertouchPoly) && m.isAftertouch()) return true;
+    if ((filterMask & Filter_Control) && m.isController())      return true;
+    if ((filterMask & Filter_Program) && m.isProgramChange())   return true;
+    if ((filterMask & Filter_Sysex) && m.isSysEx())             return true;
+    if ((filterMask & Filter_ChannelPressure) && m.isChannelPressure()) return true;
+    if ((filterMask & Filter_PitchWheel) && m.isPitchWheel())   return true;
+    if ((filterMask & Filter_ActiveSense) && m.isActiveSense()) return true;
 
-		outMon->insertTextAtCaret (CtrlrLog::formatMessage(message, false, true) + "\n");
-	}
+    return false;
 }
 
 StringArray CtrlrMIDIMon::getMenuBarNames()
@@ -96,8 +120,19 @@ PopupMenu CtrlrMIDIMon::getMenuForIndex(int topLevelMenuIndex, const String& men
     else if (topLevelMenuIndex == 1)
     {
         // Existing log options...
-        menu.addItem(12, "Show name", true, getBitOption(opts, midiLogName));
-        // ... (rest of your existing items)
+        menu.addItem(10 + 2, "Show name", true, getBitOption(opts, midiLogName));
+        menu.addItem(10 + 4, "Show channel", true, getBitOption(opts, midiLogChannel));
+        menu.addItem(10 + 8, "Show number", true, getBitOption(opts, midiLogNumber));
+        menu.addItem(10 + 16, "Show value", true, getBitOption(opts, midiLogValue));
+        menu.addItem(10 + 32, "Show RAW data", true, getBitOption(opts, midiLogRawData));
+        menu.addItem(10 + 64, "Show timestamp", true, getBitOption(opts, midiLogTimestamp));
+        menu.addItem(10 + 128, "RAW data in decimal", true, getBitOption(opts, midiLogRawDecimal));
+        menu.addItem(10 + 1024, "Show device name", true, getBitOption(opts, midiLogDevice));
+        menu.addItem(10 + 4096, "Show RAW data size", true, getBitOption(opts, midiLogDataSize));
+        menu.addSeparator();
+        menu.addColouredItem(10 + 256, "Monitor input", Colour(0xff21c630), true, getBitOption(opts, midiLogInput));
+        menu.addColouredItem(10 + 512, "Monitor output", Colour(0xffc62121), true, getBitOption(opts, midiLogOutput));
+
     }
     else if (topLevelMenuIndex == 2)
     {
@@ -129,16 +164,14 @@ void CtrlrMIDIMon::menuItemSelected(int menuItemID, int topLevelMenuIndex)
         owner.setProperty(Ids::ctrlrLogOptions, opts);
     }
     else if (topLevelMenuIndex == 2)
-    {
-        int filters = (int)owner.getProperty(Ids::ctrlrMidiFilters);
+        if (topLevelMenuIndex == 2) // Your Filter Menu
+        {
+            int filters = (int)owner.getProperty(Ids::ctrlrMidiFilters);
+            int bitToToggle = menuItemID - 10000; // MUST result in 1, 2, 4, 8, 16, or 32
 
-        // Subtract our 10000 offset to get the original bit flag
-        int bitToFlip = menuItemID - 10000;
+            // Toggle the bit
+            filters ^= bitToToggle;
 
-        // Toggle the bit
-        setBitOption(filters, bitToFlip, !getBitOption(filters, bitToFlip));
-
-        // Save back to the ValueTree
-        owner.setProperty(Ids::ctrlrMidiFilters, filters);
-    }
+            owner.setProperty(Ids::ctrlrMidiFilters, filters);
+        }
 }
