@@ -56,9 +56,10 @@ struct CtrlrLogMessage
     String message;
     LogLevel level;
     juce::Time time;
-    
+	MidiMessage midiData;  
+	bool hasMidiData = false;  // Flag to indicate if midiData is valid
     // This is the missing piece you need for your filter logic
-    juce::MidiMessage midiData;
+
 };
 
 		class Listener
@@ -80,7 +81,7 @@ struct CtrlrLogMessage
 		void logMessage (const String &device, const MidiMessage &message, const double time, const LogLevel level);
 		void logMessage (const String &device, const MidiBuffer &buffer, const LogLevel level);
 		void logMessage (const String &device, const MidiBuffer &buffer, const double time, const LogLevel level);
-		void logMessage(const String& message, const LogLevel level, const MidiMessage& midiData);
+		void logMessage(const String& message, const LogLevel level, const MidiMessage& midiData); /* overload for filtering midi messages*/
 		void logMessage (const String &message);
 		void logMessage(CtrlrLog::LogLevel, char *fmt, ...);
 

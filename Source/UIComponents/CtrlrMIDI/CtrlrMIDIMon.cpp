@@ -58,28 +58,24 @@ void CtrlrMIDIMon::messageLogged(CtrlrLog::CtrlrLogMessage _message)
     if (!isVisible())
         return;
 
-    // 1. Get the current filter bitmask
     int filters = (int)owner.getProperty(Ids::ctrlrMidiFilters);
 
-    // 2. Check if the message is a MIDI type (MidiIn or MidiOut)
-    // If the struct now contains midiData, we can check it directly
-    if (_message.level == CtrlrLog::MidiIn || _message.level == CtrlrLog::MidiOut)
+    // Only filter if we have actual MIDI data
+    if (_message.hasMidiData && (_message.level == CtrlrLog::MidiIn || _message.level == CtrlrLog::MidiOut))
     {
         if (shouldFilterMessage(_message.midiData, filters))
         {
-            return; // Skip this message
+            DBG("Message filtered out!");
+            return;
         }
     }
 
-    // 3. Display the message if it passed the filter
     if (_message.level == CtrlrLog::MidiIn)
     {
-        // Handle input monitor buffer and insertion
         inMon->insertTextAtCaret(_message.message + "\n");
     }
     else if (_message.level == CtrlrLog::MidiOut)
     {
-        // Handle output monitor buffer and insertion
         outMon->insertTextAtCaret(_message.message + "\n");
     }
 }
@@ -155,23 +151,31 @@ PopupMenu CtrlrMIDIMon::getMenuForIndex(int topLevelMenuIndex, const String& men
 
 void CtrlrMIDIMon::menuItemSelected(int menuItemID, int topLevelMenuIndex)
 {
-    if (topLevelMenuIndex == 1)
+    if (topLevelMenuIndex == 0) // File menu
+    {
+        if (menuItemID == 1)
+        {
+            // Handle close
+        }
+    }
+    else if (topLevelMenuIndex == 1) // View menu
     {
         int opts = (int)owner.getProperty(Ids::ctrlrLogOptions);
-        // The original code used -10 as the offset
         int bitToFlip = menuItemID - 10;
         setBitOption(opts, bitToFlip, !getBitOption(opts, bitToFlip));
         owner.setProperty(Ids::ctrlrLogOptions, opts);
     }
-    else if (topLevelMenuIndex == 2)
-        if (topLevelMenuIndex == 2) // Your Filter Menu
-        {
-            int filters = (int)owner.getProperty(Ids::ctrlrMidiFilters);
-            int bitToToggle = menuItemID - 10000; // MUST result in 1, 2, 4, 8, 16, or 32
+    else if (topLevelMenuIndex == 2) // Filter menu - FIXED
+    {
+        int filters = (int)owner.getProperty(Ids::ctrlrMidiFilters);
+        int bitToToggle = menuItemID - 10000; // This gives us the enum value (1, 2, 4, 8, etc.)
 
-            // Toggle the bit
-            filters ^= bitToToggle;
+        // Toggle the bit using XOR
+        filters ^= bitToToggle;
 
-            owner.setProperty(Ids::ctrlrMidiFilters, filters);
-        }
+        owner.setProperty(Ids::ctrlrMidiFilters, filters);
+
+        // Debug output to verify
+        DBG("Filter toggled. New filter mask: " + String(filters));
+    }
 }
